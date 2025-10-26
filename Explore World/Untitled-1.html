@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expens1e Tracker</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(120deg, #ff9a9e, #fad0c4, #fbc2eb);
+            background-size: 400% 400%;
+            animation: gradientBG 10s ease infinite;
+            color: #333;
+            text-align: center;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        h1 {
+            color: #fff;
+            text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.5);
+            margin-top: 20px;
+        }
+
+        form {
+            margin: 20px auto;
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        input, button {
+            padding: 10px;
+            font-size: 16px;
+            border: none;
+            border-radius: 5px;
+            outline: none;
+        }
+
+        input {
+            width: 200px;
+            background: #fff;
+        }
+
+        button {
+            cursor: pointer;
+            background: #6a11cb;
+            background: linear-gradient(to right, #2575fc, #6a11cb);
+            color: #fff;
+            transition: 0.3s ease;
+        }
+
+        button:hover {
+            transform: scale(1.1);
+        }
+
+        table {
+            margin: 20px auto;
+            border-collapse: collapse;
+            width: 80%;
+            max-width: 600px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #2575fc;
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+
+        tr:hover {
+            background-color: #ddd;
+        }
+
+        .total {
+            margin-top: 20px;
+            font-size: 20px;
+            font-weight: bold;
+            color: #fff;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+        }
+    </style>
+</head>
+<body>
+    <h1>Expense Tracker</h1>
+    <form id="expense-form">
+        <input type="text" id="expense-name" placeholder="Expense Name" required>
+        <input type="number" id="expense-amount" placeholder="Amount" required>
+        <button type="submit">Add Expense</button>
+    </form>
+    <table id="expense-table">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Amount</th>
+            </tr>
+        </thead>
+        <tbody></tbody>
+    </table>
+    <div class="total" id="total-amount">Total: $0</div>
+
+    <script>
+        const form = document.getElementById("expense-form");
+        const tableBody = document.querySelector("#expense-table tbody");
+        const totalAmountElement = document.getElementById("total-amount");
+
+        let totalAmount = 0;
+
+        form.addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            const expenseName = document.getElementById("expense-name").value.trim();
+            const expenseAmount = parseFloat(document.getElementById("expense-amount").value);
+
+            if (!expenseName || isNaN(expenseAmount) || expenseAmount <= 0) {
+                alert("Please enter a valid expense name and amount.");
+                return;
+            }
+
+            addExpenseToTable(expenseName, expenseAmount);
+            updateTotalAmount(expenseAmount);
+
+            form.reset();
+        });
+
+        function addExpenseToTable(name, amount) {
+            const row = document.createElement("tr");
+
+            const nameCell = document.createElement("td");
+            nameCell.textContent = name;
+
+            const amountCell = document.createElement("td");
+            amountCell.textContent = `$${amount.toFixed(2)}`;
+
+            row.appendChild(nameCell);
+            row.appendChild(amountCell);
+            tableBody.appendChild(row);
+        }
+
+        function updateTotalAmount(amount) {
+            totalAmount += amount;
+            totalAmountElement.textContent = `Total: $${totalAmount.toFixed(2)}`;
+        }
+    </script>
+</body>
+</html>
